@@ -177,6 +177,12 @@ $("btn-logout").addEventListener("click", async () => {
   mensaje("Sesión cerrada.");
 });
 
+// ---------- Coordenadas directas (ej. 19.3125, -98.2417) ----------
+function leerCoordenadas(texto) {
+  const m = texto.match(/^\s*(-?\d+(?:\.\d+)?)\s*[,;\s]\s*(-?\d+(?:\.\d+)?)\s*$/);
+  return m ? { lat: +m[1], lng: +m[2] } : null;
+}
+
 // ---------- Dirección → coordenadas (Nominatim) ----------
 async function geocodificar(direccion) {
   const url = "https://nominatim.openstreetmap.org/search?" + new URLSearchParams({
@@ -192,12 +198,12 @@ async function geocodificar(direccion) {
 $("form").addEventListener("submit", async (e) => {
   e.preventDefault();
   const form = e.target;
-  mensaje("Buscando dirección…");
+  mensaje("Buscando ubicación…");
 
   const direccion = $("direccion").value.trim();
   let coords;
   try {
-    coords = await geocodificar(direccion);
+    coords = leerCoordenadas(direccion) || await geocodificar(direccion);
   } catch {
     mensaje("No se pudo consultar el buscador de direcciones. Intenta de nuevo.", true);
     return;
@@ -223,6 +229,10 @@ $("form").addEventListener("submit", async (e) => {
     if (res.status === 401) {
       ponerAdmin(false);
       mensaje("Tu sesión terminó. Inicia sesión de nuevo.", true);
+      return;
+    }
+    if (res.status === 400) {
+      mensaje("Datos inválidos. Revisa que la ubicación esté dentro de Tlaxcala.", true);
       return;
     }
     if (!res.ok) throw new Error("No se pudo guardar");
