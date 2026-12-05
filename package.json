@@ -1,0 +1,24 @@
+{
+  "name": "invernaderos-tlaxcala",
+  "version": "1.0.0",
+  "description": "",
+  "main": "app.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/LuzArchive/invernaderos-tlaxcala.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/LuzArchive/invernaderos-tlaxcala/issues"
+  },
+  "homepage": "https://github.com/LuzArchive/invernaderos-tlaxcala#readme",
+  "dependencies": {
+    "@neondatabase/serverless": "^1.2.2"
+  },
+  "type": "module"
+}
