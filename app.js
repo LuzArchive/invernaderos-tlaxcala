@@ -13,10 +13,9 @@ let esAdmin = false;
 const map = L.map("map", { zoomControl: false }).setView([19.4, -98.15], 9);
 L.control.zoom({ position: "topright" }).addTo(map);
 
-L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", {
-  subdomains: "abcd",
+L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
   maxZoom: 19,
-  attribution: "© OpenStreetMap contributors © CARTO",
+  attribution: "© OpenStreetMap contributors",
 }).addTo(map);
 
 // ---------- Contorno de Tlaxcala ----------
